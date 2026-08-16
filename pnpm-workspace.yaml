@@ -1,0 +1,10 @@
+packages:
+  - "packages/*"
+  - "apps/*"
+
+# esbuild compila un binario nativo que Vitest necesita.
+allowBuilds:
+  esbuild: true
+
+onlyBuiltDependencies:
+  - esbuild

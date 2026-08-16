@@ -1,0 +1,10 @@
+{
+  "name": "ruritania-payroll",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "pnpm --filter payroll-core test",
+    "test:watch": "pnpm --filter payroll-core test:watch",
+    "typecheck": "pnpm --filter payroll-core typecheck"
+  }
+}
