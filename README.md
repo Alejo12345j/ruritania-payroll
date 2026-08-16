@@ -38,7 +38,7 @@ enseñar.
 - [x] Partición de un turno en franjas horarias
 - [x] Clasificación de jornada (diurna, nocturna, mixta)
 - [x] R-01 Jornada ordinaria (topes diario y semanal)
-- [ ] R-02 Horas extra
+- [x] R-02 Horas extra (recargo por franja)
 - [ ] R-03 Recargo nocturno
 - [ ] R-04 Día de descanso
 - [ ] R-05 Feriados
@@ -48,7 +48,7 @@ enseñar.
 
 ```bash
 pnpm install
-pnpm test        # 35 tests
+pnpm test        # 45 tests
 pnpm typecheck
 ```
 

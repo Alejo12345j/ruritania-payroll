@@ -42,6 +42,17 @@ export function factor(numerador: number, denominador = 1): Factor {
 }
 
 /**
+ * Compone dos factores en uno.
+ *
+ * Aplicarlos uno tras otro redondearía dos veces —una por cada paso— y ese
+ * sesgo se acumula a lo largo de la planilla. Componer primero y redondear una
+ * sola vez al final es lo que evita el descuadre.
+ */
+export function multiplicarFactores(a: Factor, b: Factor): Factor {
+  return factor(a.numerador * b.numerador, a.denominador * b.denominador)
+}
+
+/**
  * Aplica un factor (un recargo, un porcentaje de deducción) y redondea al
  * centavo, medio alejándose de cero.
  *

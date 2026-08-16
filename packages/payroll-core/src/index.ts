@@ -3,6 +3,7 @@ export {
   desdeRUR,
   factor,
   formatear,
+  multiplicarFactores,
   sumar,
   type Centavos,
   type Factor,
@@ -26,6 +27,12 @@ export {
   type JornadaDiaria,
   type JornadaSemanal,
 } from "./rules/r01-jornada-ordinaria"
+
+export {
+  horasExtra,
+  type HorasExtra,
+  type TramoExtra,
+} from "./rules/r02-horas-extra"
 
 export {
   RURITANIA,

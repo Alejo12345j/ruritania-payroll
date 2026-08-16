@@ -4,6 +4,7 @@ import {
   desdeRUR,
   factor,
   formatear,
+  multiplicarFactores,
   sumar,
   type Centavos,
 } from "../src/values/dinero"
@@ -48,6 +49,35 @@ describe("dinero", () => {
 
   test("rechaza un factor con denominador cero", () => {
     expect(() => factor(1, 0)).toThrow(/denominador/i)
+  })
+
+  test("multiplica factores sin pasar por coma flotante", () => {
+    // 2 horas (120/60) con recargo del 25% (125/100).
+    const dosHorasConRecargo = multiplicarFactores(
+      factor(120, 60),
+      factor(125, 100),
+    )
+
+    expect(aplicarFactor(5000, dosHorasConRecargo)).toBe(12_500)
+  })
+
+  test("componer factores evita el centavo que se cuela al redondear dos veces", () => {
+    // 7 minutos (7/60) de hora extra nocturna (+50%) sobre una hora de 73,33.
+    const minutos = factor(7, 60)
+    const recargo = factor(150, 100)
+    const valorHora: Centavos = 7333
+
+    // Valor exacto: 7333 × 7 × 150 / 6000 = 1283,275 → 1283.
+    const compuesto = aplicarFactor(
+      valorHora,
+      multiplicarFactores(minutos, recargo),
+    )
+    expect(compuesto).toBe(1283)
+
+    // Aplicarlos uno tras otro redondea 855,55 a 856 y luego lo multiplica,
+    // arrastrando ese medio centavo hasta un resultado distinto.
+    const porSeparado = aplicarFactor(aplicarFactor(valorHora, minutos), recargo)
+    expect(porSeparado).toBe(1284)
   })
 
   test("formatea centavos como cantidad en reales ruritanos", () => {

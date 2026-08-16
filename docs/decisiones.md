@@ -81,6 +81,46 @@ para el razonamiento completo. En resumen: quien revise el proyecto no pierde
 tiempo verificando cifras, no se publica derecho laboral incorrecto, y se
 elimina cualquier parecido con la nómina de un cliente real.
 
+## 8. El recargo de una hora extra lo decide la franja, no la jornada
+
+Una jornada mixta que se alarga hasta las 21:00 paga sus dos primeras horas
+extra al recargo diurno y las dos siguientes al nocturno. El tipo de jornada
+—diurna, nocturna, mixta— sirve para fijar el **tope** de horas ordinarias
+(R-01); el **precio** de cada minuto extra lo fija la franja horaria en la que
+ese minuto ocurre.
+
+Alternativa descartada: aplicar a todas las horas extra el recargo
+correspondiente al tipo de jornada. Es más simple de calcular y más difícil de
+justificar ante quien mira su recibo a las 20:00 de la noche.
+
+Test: `r02-horas-extra.test.ts` → "una hora extra que empieza diurna y termina
+nocturna se parte en dos recargos".
+
+## 9. Las horas extra sobre el tope diario se pagan, y se marcan
+
+Ruritania fija un tope de 3 horas extra diarias. Cuando un turno lo supera, el
+motor **no** deja de pagar las horas trabajadas: las calcula y levanta la
+bandera `excedeTopeDiario`.
+
+Un motor de nómina que descarta horas trabajadas convierte un problema de
+cumplimiento en un problema de sueldo. Marcarlas deja el asunto donde
+corresponde: en la revisión de quien autoriza el periodo.
+
+Test: `r02-horas-extra.test.ts` → "marca el exceso sobre el tope diario de horas
+extra sin dejar de pagarlo".
+
+## 10. Los factores se componen antes de redondear
+
+Valorar 7 minutos de hora extra nocturna sobre una hora de 73,33 da 1283
+centavos componiendo los factores, y 1284 aplicándolos uno tras otro: el primer
+redondeo arrastra medio centavo hasta el resultado.
+
+El motor compone y redondea una sola vez, al final. Cada redondeo intermedio es
+un sesgo que se acumula a lo largo de la planilla.
+
+Test: `dinero.test.ts` → "componer factores evita el centavo que se cuela al
+redondear dos veces".
+
 ## Pendientes de decidir (fases siguientes)
 
 - Descanso y feriado que coinciden: prevalece el mayor, no se acumulan. Falta su
