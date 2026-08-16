@@ -52,6 +52,12 @@ export { pagoSeptimoDia, recargoDescanso } from "./rules/r04-dia-descanso"
 export { pagoFeriado, recargoFeriado } from "./rules/r05-feriados"
 
 export {
+  diasLaborados,
+  type DiasLaborados,
+  type EstadoDia,
+} from "./rules/r06-dias-laborados"
+
+export {
   RURITANIA,
   type Deduccion,
   type LimiteJornada,

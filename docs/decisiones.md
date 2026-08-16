@@ -185,6 +185,47 @@ tres veces la misma jornada.
 Test: `r04-r05-dias-especiales.test.ts` → "al trabajar el descanso no se cobra
 además el séptimo día".
 
+## 16. La incapacidad no es una ausencia
+
+Ambas restan días pagados por el empleador, pero se cuentan por separado:
+`diasAusencia` y `diasIncapacidad`.
+
+La incapacidad la cubre la seguridad social; la ausencia injustificada es una
+falta. Meterlas en el mismo contador convierte un derecho del empleado en un
+descuento disciplinario, y hace imposible auditar después por qué se pagó de
+menos.
+
+Test: `r06-dias-laborados.test.ts` → "la incapacidad no la paga el empleador,
+pero se reporta aparte".
+
+## 17. La proporción se calcula sobre los días reales del periodo
+
+Una quincena de 15 días divide entre 15, y una de 16 entre 16. No se usa el mes
+comercial de 30 días como denominador fijo.
+
+Alternativa descartada: dividir siempre entre 30. Es la convención de muchos
+sistemas y hace que dos quincenas de distinta longitud paguen lo mismo por
+distinto trabajo, con diferencias que aparecen en febrero y en los meses de 31
+días.
+
+Test: `r06-dias-laborados.test.ts` → "la proporción se calcula sobre los días
+del periodo, no sobre 30".
+
+## 18. R-06 y R-04 no se aplican al mismo empleado
+
+R-06 reparte un salario **fijo** del periodo, y en ese salario los días de
+descanso ya están incluidos: por eso `descanso` cuenta como día pagado.
+
+R-04 abona el séptimo día a quien cobra **por hora o por producción**, que no
+tiene ese día cubierto por ninguna otra vía.
+
+Aplicar ambas al mismo empleado pagaría el descanso dos veces. La distinción es
+del tipo de contrato, y el motor la resolverá al orquestar el cálculo completo
+(fase 4).
+
+Test: `r06-dias-laborados.test.ts` → "los días de descanso del periodo se pagan:
+van dentro del salario fijo".
+
 ## Pendientes de decidir (fases siguientes)
 
 - Descanso y feriado que coinciden: prevalece el mayor, no se acumulan. Falta su

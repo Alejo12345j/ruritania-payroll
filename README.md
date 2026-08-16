@@ -48,7 +48,7 @@ Sin él, casi todas son una multiplicación.
 | ✅ | **R-03** Recargo nocturno | Diferencial sobre las horas **ordinarias** que caen en franja nocturna; el excedente lo cobra R-02 | Un turno cuyos minutos nocturnos caen todos en el excedente: no genera recargo |
 | ✅ | **R-04** Día de descanso | Séptimo día, condicionado a completar la semana, y recargo por trabajarlo | Trabajar el descanso no acumula el pago del día: el recargo ya lo incluye |
 | ✅ | **R-05** Feriados | Pago del feriado, sin condición de asistencia, y recargo por trabajarlo | Un feriado que cae en día de descanso: prevalece el recargo mayor, nunca se acumulan |
-| ⬜ | **R-06** Días laborados | Proporcionalidad por ingreso, salida, ausencia o incapacidad | Un empleado que ingresa el día 8 de una quincena |
+| ✅ | **R-06** Días laborados | Proporcionalidad del salario fijo del periodo por ingreso, salida, ausencia o incapacidad | La incapacidad resta días pero se cuenta aparte de la ausencia: no son lo mismo |
 
 ### Pago variable
 
@@ -72,23 +72,25 @@ Sin él, casi todas son una multiplicación.
 
 ## Estado
 
-**Fase 1 en curso**: objetos de valor y reglas de tiempo.
+**Fase 1 completa**: objetos de valor y las seis reglas de tiempo.
 
 - [x] Dinero en centavos enteros, con factores como fracciones
 - [x] Partición de un turno en franjas horarias
 - [x] Clasificación de jornada (diurna, nocturna, mixta)
-- [x] R-01 a R-05
-- [ ] R-06 Días laborados, y la fase 1 queda cerrada
+- [x] R-01 a R-06
+
+**Siguiente**: fase 2, catálogo de reglas con vigencia temporal y los primeros
+escenarios en JSON.
 
 Las decisiones de diseño tomadas hasta ahora, con la alternativa descartada en
-cada caso, están en [`docs/decisiones.md`](docs/decisiones.md). Quince hasta
+cada caso, están en [`docs/decisiones.md`](docs/decisiones.md). Dieciocho hasta
 ahora; tres salieron de un test en rojo.
 
 ## Cómo ejecutarlo
 
 ```bash
 pnpm install
-pnpm test        # 65 tests
+pnpm test        # 77 tests
 pnpm typecheck
 ```
 
