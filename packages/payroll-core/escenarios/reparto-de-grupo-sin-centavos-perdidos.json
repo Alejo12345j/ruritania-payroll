@@ -1,0 +1,23 @@
+{
+  "nombre": "reparto-de-grupo-sin-centavos-perdidos",
+  "descripcion": "Mil reales entre tres integrantes no divide: 333,333… cada uno. El reparto entrega 333,34 al primero y 333,33 a los demás, de modo que la suma sea exactamente el total del grupo. Un céntimo perdido por integrante y periodo es una diferencia que alguien acaba reclamando.",
+  "fecha": "2026-03-10",
+  "grupo": {
+    "total": 100000,
+    "estrategia": "partes-iguales",
+    "integrantes": [
+      { "empleado": "ana", "minutosPresente": 480, "unidades": 100 },
+      { "empleado": "beto", "minutosPresente": 480, "unidades": 100 },
+      { "empleado": "caro", "minutosPresente": 480, "unidades": 100 }
+    ]
+  },
+  "esperado": {
+    "versionPerfil": "2026.1",
+    "reparto": [
+      { "empleado": "ana", "importe": 33334 },
+      { "empleado": "beto", "importe": 33333 },
+      { "empleado": "caro", "importe": 33333 }
+    ],
+    "sumaReparto": 100000
+  }
+}

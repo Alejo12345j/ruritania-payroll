@@ -1,0 +1,21 @@
+{
+  "nombre": "cambio-de-grupo-a-mitad-de-jornada",
+  "descripcion": "Ana pasa media jornada en el grupo de la mañana y media en el de la tarde. Cobra de cada uno según su presencia, y el reparto de cada grupo sigue sumando su total. Es el caso que motiva el pago por grupos frente al pago por producción individual.",
+  "fecha": "2026-03-10",
+  "grupo": {
+    "total": 60000,
+    "estrategia": "horas-presentes",
+    "integrantes": [
+      { "empleado": "ana", "minutosPresente": 240, "unidades": 50 },
+      { "empleado": "beto", "minutosPresente": 480, "unidades": 100 }
+    ]
+  },
+  "esperado": {
+    "versionPerfil": "2026.1",
+    "reparto": [
+      { "empleado": "ana", "importe": 20000 },
+      { "empleado": "beto", "importe": 40000 }
+    ],
+    "sumaReparto": 60000
+  }
+}

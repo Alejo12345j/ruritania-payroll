@@ -54,10 +54,10 @@ Sin él, casi todas son una multiplicación.
 
 | | Regla | Qué calcula | Caso borde que fija su test |
 |---|---|---|---|
-| ⬜ | **R-07** Producción individual | Pago por unidades producidas y tarifa de la operación | Producción registrada en un día de ausencia justificada |
-| ⬜ | **R-08** Grupos de tallas | Pago por producción del grupo, repartido entre sus integrantes | Un empleado que cambia de grupo a mitad de periodo |
-| ⬜ | **R-09** Promedio salarial | Promedio de percepciones variables para valorar extras y feriados | Un empleado con menos historial que la ventana del promedio |
-| ⬜ | **R-10** Mínimo garantizado | Complemento cuando lo devengado por producción cae bajo el mínimo | Producción muy baja por una parada de línea |
+| ✅ | **R-07** Producción individual | Pago por unidades y tarifa de la operación, agrupado por operación | Producción de un día no trabajado: se paga y se marca, no se descarta |
+| ✅ | **R-08** Grupos de tallas | Reparto del pago del grupo por tres estrategias, sumando siempre el total | El reparto de 1 000,00 entre tres no pierde el centavo que no divide |
+| ✅ | **R-09** Promedio salarial | Valor de hora promedio sobre los minutos trabajados de la ventana | Menos historial que la ventana: promedia lo que hay, no rellena con ceros |
+| ✅ | **R-10** Mínimo garantizado | Complemento hasta el mínimo, prorrateado por días pagados | Producción muy baja por una parada de línea |
 
 ### Deducciones y cierre
 
@@ -84,18 +84,22 @@ Sin él, casi todas son una multiplicación.
 - [x] Versiones del perfil con rango de vigencia, validadas al construirse
 - [x] Ocho escenarios en `escenarios/`, ejecutados por la suite
 
-**Siguiente**: fase 3, pago variable (R-07 a R-10), con las tres estrategias de
-reparto del grupo de tallas.
+**Fase 3 completa**: pago variable.
+
+- [x] R-07 a R-10, con las tres estrategias de reparto del grupo de tallas
+- [x] Diez escenarios en `escenarios/`
+
+**Siguiente**: fase 4, deducciones y cierre idempotente (R-11 a R-16).
 
 Las decisiones de diseño tomadas hasta ahora, con la alternativa descartada en
-cada caso, están en [`docs/decisiones.md`](docs/decisiones.md). Veintidós hasta
+cada caso, están en [`docs/decisiones.md`](docs/decisiones.md). Veintiséis hasta
 ahora; tres salieron de un test en rojo.
 
 ## Cómo ejecutarlo
 
 ```bash
 pnpm install
-pnpm test        # 100 tests
+pnpm test        # 130 tests
 pnpm typecheck
 ```
 
@@ -146,6 +150,8 @@ turno-cruza-medianoche.json          feriado-en-dia-de-descanso.json
 hora-extra-cambia-de-franja.json     ingreso-a-mitad-de-quincena.json
 nocturnas-solo-en-el-excedente.json  incapacidad-no-es-ausencia.json
 extra-diurna-antes-de-julio.json     extra-diurna-desde-julio.json
+reparto-de-grupo-sin-centavos-perdidos.json
+cambio-de-grupo-a-mitad-de-jornada.json
 ```
 
 La suite los recorre y los ejecuta contra el motor, así que los mismos números

@@ -9,6 +9,12 @@ import { jornadaOrdinariaDiaria } from "../src/rules/r01-jornada-ordinaria"
 import { horasExtra } from "../src/rules/r02-horas-extra"
 import { recargoNocturno } from "../src/rules/r03-recargo-nocturno"
 import { diasLaborados, type EstadoDia } from "../src/rules/r06-dias-laborados"
+import {
+  repartoGrupo,
+  type EstrategiaReparto,
+  type IntegranteGrupo,
+} from "../src/rules/r08-grupos-de-tallas"
+import { sumar } from "../src/values/dinero"
 import { hm, turno } from "../src/values/tiempo"
 
 /**
@@ -34,6 +40,11 @@ interface Escenario {
   }
   salarioDelPeriodo?: number
   quincena?: EstadoDia[]
+  grupo?: {
+    total: number
+    estrategia: EstrategiaReparto
+    integrantes: IntegranteGrupo[]
+  }
   esperado: Record<string, unknown>
 }
 
@@ -99,6 +110,19 @@ describe("escenarios", () => {
           )
           expect(especial.importe).toBe(esperado["diaEspecial"])
         }
+      }
+
+      if (escenario.grupo) {
+        const reparto = repartoGrupo(
+          escenario.grupo.total,
+          escenario.grupo.integrantes,
+          escenario.grupo.estrategia,
+        )
+
+        expect(reparto.porEmpleado).toEqual(esperado["reparto"])
+        expect(sumar(...reparto.porEmpleado.map((e) => e.importe))).toBe(
+          esperado["sumaReparto"],
+        )
       }
 
       if (escenario.quincena && escenario.salarioDelPeriodo !== undefined) {

@@ -281,6 +281,66 @@ documentación mintiendo.
 
 Test: `escenarios.test.ts` → recorre el directorio completo.
 
+## 23. El reparto del grupo suma siempre el total, por mayor resto
+
+Repartir 1 000,00 entre tres da 333,333… a cada uno. Truncar dejaría un centavo
+sin dueño; redondear los tres hacia arriba pagaría un centavo de más.
+
+El motor trunca cada parte y entrega los centavos sobrantes a quienes tengan el
+resto más alto, con el orden de la lista como desempate. La suma de las partes
+es exactamente el total del grupo, siempre.
+
+Alternativa descartada: ajustar la diferencia en el último integrante. Es más
+simple y hace que el último de la lista cobre sistemáticamente distinto que el
+resto, lo que se nota en cuanto alguien compara recibos.
+
+Test: `r08-grupos-de-tallas.test.ts` → "el reparto suma exactamente el total del
+grupo, sin centavos perdidos".
+
+## 24. El reparto por defecto es por horas presentes
+
+De las tres estrategias implementadas —partes iguales, horas presentes y
+eficiencia— la recomendada es la segunda: reparte según el tiempo que cada uno
+estuvo en el grupo.
+
+Partes iguales premia a quien llega tarde; por eficiencia exige atribuir
+unidades individuales, que es justo lo que el pago por grupo trata de evitar.
+Las tres están implementadas porque la elección es de la empresa, no del motor.
+
+Si nadie aporta peso —ningún minuto presente, ninguna unidad— el reparto
+degrada a partes iguales en lugar de dividir por cero, y lo dice en la traza.
+
+Test: `r08-grupos-de-tallas.test.ts` → "si nadie aporta peso, el reparto es a
+partes iguales".
+
+## 25. La producción de un día no trabajado se paga y se marca
+
+Un registro de producción en un día de ausencia casi siempre es un error de
+captura o un marcaje a nombre de otro. El motor lo paga igual y lo devuelve en
+`inconsistencias`.
+
+Mismo criterio que con las horas extra sobre el tope (decisión 9): el motor no
+descarta trabajo registrado, porque eso convierte un problema de datos en un
+problema de sueldo. Marca y deja decidir a quien revisa el periodo.
+
+Test: `r07-produccion-individual.test.ts` → "la producción de un día no
+trabajado se paga, pero se marca".
+
+## 26. El promedio salarial divide por minutos, no por semanas
+
+El valor de hora promedio se calcula sobre los minutos realmente trabajados en
+la ventana, no como media de las medias semanales.
+
+Así, una semana de vacaciones —sin devengado y sin minutos— no cuenta como una
+semana de cero por hora ni arrastra el promedio hacia abajo.
+
+Y quien tiene menos historial que la ventana promedia solo lo que tiene:
+rellenar con ceros recortaría las extras justo a quien acaba de entrar. El
+resultado incluye `historialCompleto` para que se sepa.
+
+Test: `r09-r10-promedio-y-minimo.test.ts` → "un empleado con menos historial
+promedia solo lo que tiene".
+
 ## Pendientes de decidir (fases siguientes)
 
 - Descanso y feriado que coinciden: prevalece el mayor, no se acumulan. Falta su

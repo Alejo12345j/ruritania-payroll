@@ -57,6 +57,32 @@ export {
   type EstadoDia,
 } from "./rules/r06-dias-laborados"
 
+export {
+  produccionIndividual,
+  type ProduccionIndividual,
+  type RegistroProduccion,
+  type ResumenOperacion,
+} from "./rules/r07-produccion-individual"
+
+export {
+  repartoGrupo,
+  type EstrategiaReparto,
+  type IntegranteGrupo,
+  type ParteEmpleado,
+  type RepartoGrupo,
+} from "./rules/r08-grupos-de-tallas"
+
+export {
+  promedioSalarial,
+  type PromedioSalarial,
+  type SemanaDevengada,
+} from "./rules/r09-promedio-salarial"
+
+export {
+  minimoGarantizado,
+  type MinimoGarantizado,
+} from "./rules/r10-minimo-garantizado"
+
 export { CATALOGO_RURITANIA } from "./catalog/catalogo"
 
 export {
