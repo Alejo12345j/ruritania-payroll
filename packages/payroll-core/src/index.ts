@@ -21,6 +21,13 @@ export {
 } from "./values/tiempo"
 
 export {
+  jornadaOrdinariaDiaria,
+  jornadaOrdinariaSemanal,
+  type JornadaDiaria,
+  type JornadaSemanal,
+} from "./rules/r01-jornada-ordinaria"
+
+export {
   RURITANIA,
   type Deduccion,
   type LimiteJornada,

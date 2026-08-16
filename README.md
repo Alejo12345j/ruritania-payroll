@@ -37,7 +37,7 @@ enseñar.
 - [x] Dinero en centavos enteros, con factores como fracciones
 - [x] Partición de un turno en franjas horarias
 - [x] Clasificación de jornada (diurna, nocturna, mixta)
-- [ ] R-01 Jornada ordinaria
+- [x] R-01 Jornada ordinaria (topes diario y semanal)
 - [ ] R-02 Horas extra
 - [ ] R-03 Recargo nocturno
 - [ ] R-04 Día de descanso
@@ -48,7 +48,7 @@ enseñar.
 
 ```bash
 pnpm install
-pnpm test        # 23 tests
+pnpm test        # 35 tests
 pnpm typecheck
 ```
 
