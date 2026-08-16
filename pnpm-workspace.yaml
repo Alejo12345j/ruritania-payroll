@@ -5,6 +5,8 @@ packages:
 # esbuild compila un binario nativo que Vitest necesita.
 allowBuilds:
   esbuild: true
+  sharp: true
 
 onlyBuiltDependencies:
   - esbuild
+  - sharp

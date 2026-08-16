@@ -1,0 +1,136 @@
+---
+import "../styles/global.css"
+
+const titulo = "Motor de nómina de Ruritania"
+const descripcion =
+  "Demo interactiva de un motor de reglas de nómina: turnos, franjas horarias, horas extra, recargos y su traza de cálculo. Ruritania es un país ficticio."
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:type" content="website" />
+  </head>
+
+  <body>
+    <div class="page">
+      <header>
+        <p class="eyebrow">Demo · payroll-core</p>
+        <h1>{titulo}</h1>
+        <p>
+          Calcula una planilla a partir de marcajes y devuelve <strong
+            >el desglose de cómo se llegó a cada cifra</strong
+          >. En nómina, la pregunta que más se hace no es «¿cuánto?» sino «¿por
+          qué me pagaron esto?»: cada línea guarda la regla que la produjo, sus
+          entradas y su fórmula.
+        </p>
+        <p class="aviso">
+          <strong>Ruritania no existe.</strong> Sus jornadas, recargos y deducciones
+          son inventados y deliberadamente redondos: lo que este proyecto demuestra
+          es el diseño de un motor de reglas, no asesoría laboral de ningún país. Añadir
+          una legislación real consiste en escribir otro perfil de parámetros, sin
+          tocar el motor.
+        </p>
+      </header>
+
+      <section>
+        <h2>Escenario</h2>
+        <div class="panel">
+          <div class="controles">
+            <div class="campo">
+              <label for="escenario">Caso preparado</label>
+              <select id="escenario"></select>
+            </div>
+            <div class="campo">
+              <label for="fecha">Fecha del periodo</label>
+              <input id="fecha" type="date" value="2026-03-10" />
+            </div>
+            <div class="campo">
+              <label for="entrada">Entrada</label>
+              <input id="entrada" type="time" value="22:00" step="60" />
+            </div>
+            <div class="campo">
+              <label for="salida">Salida</label>
+              <input id="salida" type="time" value="06:00" step="60" />
+            </div>
+            <div class="campo">
+              <label for="valorHora">Valor hora (RUR)</label>
+              <input id="valorHora" type="number" value="50" min="0" step="0.5" />
+            </div>
+          </div>
+
+          <div class="casillas">
+            <label class="casilla">
+              <input type="checkbox" id="esDescanso" /><span
+                >Día de descanso</span
+              >
+            </label>
+            <label class="casilla">
+              <input type="checkbox" id="esFeriado" /><span>Feriado</span>
+            </label>
+            <label class="casilla">
+              <input type="checkbox" id="semanaCompleta" checked /><span
+                >Semana completa</span
+              >
+            </label>
+            <label class="casilla">
+              <input type="checkbox" id="noTrabajado" /><span
+                >Día no trabajado</span
+              >
+            </label>
+          </div>
+
+          <p class="error" id="error" hidden></p>
+
+          <div class="franjas" id="franjas"></div>
+          <div class="leyenda">
+            <span><i class="muestra diurna"></i> Diurna · 05:00–19:00</span>
+            <span><i class="muestra nocturna"></i> Nocturna · 19:00–05:00</span>
+            <span id="perfil-vigente"></span>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Desglose del día</h2>
+        <div class="panel">
+          <div class="desglose-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Regla</th>
+                  <th>Concepto</th>
+                  <th>Detalle</th>
+                  <th style="text-align:right">Importe</th>
+                </tr>
+              </thead>
+              <tbody id="desglose"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Trazas del cálculo</h2>
+        <pre class="trazas" id="trazas"></pre>
+      </section>
+
+      <footer>
+        <span>Marco Santamaría</span>
+        <a href="https://github.com/Alejo12345j" rel="noopener">GitHub</a>
+        <span
+          >Esta página consume el paquete <code>payroll-core</code> directamente:
+          los importes salen del mismo código que verifican los tests.</span
+        >
+      </footer>
+    </div>
+
+    <script src="../scripts/demo.ts"></script>
+  </body>
+</html>

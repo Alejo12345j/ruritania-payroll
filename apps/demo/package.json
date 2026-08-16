@@ -1,0 +1,19 @@
+{
+  "name": "demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "payroll-core": "workspace:*"
+  },
+  "devDependencies": {
+    "astro": "5.16.2",
+    "happy-dom": "20.0.0",
+    "vitest": "3.2.4"
+  }
+}

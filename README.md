@@ -93,7 +93,10 @@ Sin él, casi todas son una multiplicación.
 
 - [x] R-11 a R-16: **las 16 reglas del catálogo están implementadas**
 
-**Siguiente**: fase 5, demo en Astro con el desglose y las trazas.
+**Fase 5 completa**: demo en Astro.
+
+- [x] `apps/demo` consume `payroll-core` directamente, sin copiar el motor
+- [x] Prueba de humo sobre el HTML que produce el build real
 
 Las decisiones de diseño tomadas hasta ahora, con la alternativa descartada en
 cada caso, están en [`docs/decisiones.md`](docs/decisiones.md). Treinta y dos
@@ -103,8 +106,9 @@ hasta ahora; tres salieron de un test en rojo.
 
 ```bash
 pnpm install
-pnpm test        # 164 tests
+pnpm test        # 164 tests del motor + 7 de la demo
 pnpm typecheck
+pnpm dev         # demo en http://localhost:4321
 ```
 
 ## Diseño
@@ -162,6 +166,16 @@ La suite los recorre y los ejecuta contra el motor, así que los mismos números
 salen en los tests, en este README y en la demo. Si alguien cambia una regla, el
 escenario que la ilustra falla en lugar de dejar la documentación mintiendo.
 
+## Demo
+
+`apps/demo` es un sitio Astro estático que **importa el paquete**, no una copia:
+los importes que se ven en pantalla salen del mismo código que verifican los
+tests, y los escenarios del selector son los mismos archivos JSON.
+
+Su prueba de humo monta el HTML que produce el build real y ejecuta el script de
+la página contra él, que es lo que un `astro build` correcto no garantiza: que la
+página calcule algo al cargarse y no se caiga por un id mal escrito.
+
 ## Estructura
 
 ```
@@ -171,6 +185,8 @@ packages/payroll-core/
   escenarios/      Casos borde en JSON, ejecutados por la suite
   src/rules/       Una función por regla (R-01 … R-16)
   tests/           Un archivo por familia, con los casos borde nombrados
+
+apps/demo/         Sitio Astro que consume el paquete; se despliega estático
 ```
 
 `payroll-core` no importa nada de un framework, del DOM ni del navegador: es
