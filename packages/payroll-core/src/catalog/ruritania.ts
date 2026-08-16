@@ -37,6 +37,17 @@ export interface PerfilPais {
   readonly seguridadSocial: Deduccion
   readonly fondoPensiones: Deduccion
   readonly topeDescuentos: Factor
+
+  /** Tramos anuales de renta, en orden ascendente. */
+  readonly tramosRenta: readonly TramoRenta[]
+  /** Periodos de pago al año: 24 con calendario quincenal. */
+  readonly periodosPorAnio: number
+}
+
+export interface TramoRenta {
+  /** Límite superior del tramo, o null para el último. */
+  readonly hasta: Centavos | null
+  readonly tasa: Factor
 }
 
 export type TipoJornada = "diurna" | "nocturna" | "mixta"
@@ -90,4 +101,12 @@ export const RURITANIA: PerfilPais = {
   seguridadSocial: { tasa: factor(4, 100), techo: desdeRUR(10_000) },
   fondoPensiones: { tasa: factor(15, 1000), techo: null },
   topeDescuentos: factor(35, 100),
+
+  tramosRenta: [
+    { hasta: desdeRUR(120_000), tasa: factor(0, 100) },
+    { hasta: desdeRUR(300_000), tasa: factor(15, 100) },
+    { hasta: desdeRUR(600_000), tasa: factor(25, 100) },
+    { hasta: null, tasa: factor(30, 100) },
+  ],
+  periodosPorAnio: 24,
 }

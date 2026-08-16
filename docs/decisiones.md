@@ -341,6 +341,81 @@ resultado incluye `historialCompleto` para que se sepa.
 Test: `r09-r10-promedio-y-minimo.test.ts` → "un empleado con menos historial
 promedia solo lo que tiene".
 
+## 27. Un periodo cerrado no se reabre
+
+Cerrar dos veces con el mismo contenido es inofensivo: devuelve `ya-cerrado` con
+el mismo sello y no duplica nada. Es lo que salva un reproceso lanzado dos veces
+por un fallo de red.
+
+Cerrar con contenido **distinto** se rechaza con un error que dice qué hacer:
+emitir un retroactivo (R-14) en el periodo actual. Reabrir reescribiría el
+pasado, que es justo lo que la vigencia del catálogo (decisión 19) evita por el
+otro lado.
+
+Test: `r14-r16-cierre-y-calendario.test.ts` → "recerrar con contenido distinto se
+rechaza: eso es un retroactivo".
+
+## 28. El sello es del contenido, no del orden
+
+Las líneas se ordenan canónicamente antes de sellarlas, así que listar los
+mismos pagos en otro orden produce el mismo sello. Lo contrario haría que
+cambiar un `ORDER BY` pareciera una alteración de la planilla.
+
+El algoritmo es FNV-1a, escrito a mano: determinista, sin dependencias y sin API
+del entorno, así que da el mismo resultado en Node y en el navegador. No es
+criptográfico y no pretende serlo: detecta cambios, no ataques.
+
+Test: `r14-r16-cierre-y-calendario.test.ts` → "el orden de las líneas no cambia
+el sello".
+
+## 29. Un retroactivo puede ser negativo
+
+Si un periodo cerrado pagó de más, la corrección también corresponde y se emite
+con signo negativo. Ocultar los ajustes a la baja dejaría el descuadre vivo en
+la contabilidad y convertiría el retroactivo en un mecanismo que solo suma.
+
+Test: `r14-r16-cierre-y-calendario.test.ts` → "un ajuste a la baja produce una
+diferencia negativa, no se ignora".
+
+## 30. La renta se proyecta sobre los periodos restantes
+
+A quien ingresa en septiembre no se le proyecta el año entero: se multiplica su
+base por los periodos que realmente le quedan. Proyectar doce meses le retendría
+como si fuera a ganar el triple de lo que ganará, y tendría que esperar a la
+declaración para recuperarlo.
+
+Los tramos se aplican de forma progresiva —cada porción paga la tasa de su
+tramo— y no la tasa del tramo más alto al total: ese error produce el clásico
+"me subieron el sueldo y cobro menos".
+
+Test: `r11-r13-deducciones.test.ts` → "quien ingresa a mitad de año proyecta solo
+sus periodos restantes".
+
+## 31. Las deducciones que no caben se difieren, no se cancelan
+
+El tope del 35% se reparte por prioridad: primero los embargos, después
+préstamos y adelantos. Lo que no cabe se devuelve en `diferidas` para el periodo
+siguiente.
+
+Una deuda que desaparece porque no cupo en la quincena es un descuadre que
+aparece meses después, cuando ya nadie recuerda de dónde salió.
+
+Test: `r11-r13-deducciones.test.ts` → "lo que no cabe en el tope se difiere, no
+se cancela".
+
+## 32. El calendario se calcula con aritmética, no con Date
+
+`diasDelMes` aplica la regla completa de bisiesto —divisible por 4, salvo siglos
+no divisibles por 400— y las fechas se construyen como cadenas ISO. Coherente
+con las decisiones 5 y 21.
+
+Las semanas que cruzan el corte de la quincena se marcan como `partida`, porque
+los topes semanales de R-01 se miden sobre la semana completa aunque el pago se
+reparta entre dos periodos.
+
+Test: `r14-r16-cierre-y-calendario.test.ts` → "los años seculares no bisiestos se
+resuelven bien".
+
 ## Pendientes de decidir (fases siguientes)
 
 - Descanso y feriado que coinciden: prevalece el mayor, no se acumulan. Falta su

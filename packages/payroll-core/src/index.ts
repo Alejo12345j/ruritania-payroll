@@ -83,6 +83,36 @@ export {
   type MinimoGarantizado,
 } from "./rules/r10-minimo-garantizado"
 
+export { aportes, type Aportes } from "./rules/r11-aportes"
+export { retencionRenta, type RetencionRenta } from "./rules/r12-retencion-renta"
+export {
+  deduccionesOrdenadas,
+  type DeduccionSolicitada,
+  type DeduccionesOrdenadas,
+} from "./rules/r13-deducciones-ordenadas"
+export {
+  retroactivos,
+  type AjusteRetroactivo,
+  type LineaRetroactiva,
+  type Retroactivos,
+} from "./rules/r14-retroactivos"
+export {
+  cerrarPeriodo,
+  sellarLineas,
+  type Cierre,
+  type EstadoCierre,
+  type LineaPlanilla,
+} from "./rules/r15-cierre"
+export {
+  diasDelMes,
+  esBisiesto,
+  periodosDelMes,
+  semanasDelPeriodo,
+  type Periodo,
+  type SemanaDelPeriodo,
+  type TipoPeriodo,
+} from "./rules/r16-calendario"
+
 export { CATALOGO_RURITANIA } from "./catalog/catalogo"
 
 export {

@@ -63,12 +63,12 @@ Sin él, casi todas son una multiplicación.
 
 | | Regla | Qué calcula | Caso borde que fija su test |
 |---|---|---|---|
-| ⬜ | **R-11** Seguridad social | Deducción con techo de cotización | Un salario que supera el techo a mitad de año |
-| ⬜ | **R-12** Retención de renta | Retención progresiva por tramos, proyectada al año | Un empleado que ingresa en septiembre |
-| ⬜ | **R-13** Deducciones ordenadas | Préstamos, adelantos y embargos, con tope de descuento | Deducciones que juntas superarían el máximo descontable |
-| ⬜ | **R-14** Retroactivos | Ajuste por diferencias de periodos ya cerrados | Un aumento con efecto sobre dos quincenas anteriores |
-| ⬜ | **R-15** Cierre idempotente | Sella el periodo; recalcular no duplica ni altera lo cerrado | Un reproceso lanzado dos veces por un fallo de red |
-| ⬜ | **R-16** Calendario de pagos | Periodos y pagos recurrentes por país | Una semana partida entre dos quincenas |
+| ✅ | **R-11** Aportes | Seguridad social con techo de cotización y fondo de pensiones sin él | Sobre el techo, un aporte se congela y el otro sigue creciendo |
+| ✅ | **R-12** Retención de renta | Tramos progresivos sobre el ingreso proyectado a los periodos restantes | Quien ingresa en septiembre proyecta 8 periodos, no 24 |
+| ✅ | **R-13** Deducciones ordenadas | Reparto del tope por prioridad; lo que no cabe se difiere | Lo diferido vuelve el periodo siguiente, no se cancela |
+| ✅ | **R-14** Retroactivos | Diferencias de periodos cerrados, pagadas en el actual con su referencia | Un ajuste a la baja se emite en negativo, no se ignora |
+| ✅ | **R-15** Cierre idempotente | Sella el contenido; recerrar igual no duplica y recerrar distinto se rechaza | Un reproceso lanzado dos veces por un fallo de red |
+| ✅ | **R-16** Calendario de pagos | Periodos del mes y reparto de semanas, con la regla completa de bisiesto | Una semana partida entre dos quincenas se marca en ambas |
 
 ## Estado
 
@@ -89,17 +89,21 @@ Sin él, casi todas son una multiplicación.
 - [x] R-07 a R-10, con las tres estrategias de reparto del grupo de tallas
 - [x] Diez escenarios en `escenarios/`
 
-**Siguiente**: fase 4, deducciones y cierre idempotente (R-11 a R-16).
+**Fase 4 completa**: deducciones, retroactivos, cierre y calendario.
+
+- [x] R-11 a R-16: **las 16 reglas del catálogo están implementadas**
+
+**Siguiente**: fase 5, demo en Astro con el desglose y las trazas.
 
 Las decisiones de diseño tomadas hasta ahora, con la alternativa descartada en
-cada caso, están en [`docs/decisiones.md`](docs/decisiones.md). Veintiséis hasta
-ahora; tres salieron de un test en rojo.
+cada caso, están en [`docs/decisiones.md`](docs/decisiones.md). Treinta y dos
+hasta ahora; tres salieron de un test en rojo.
 
 ## Cómo ejecutarlo
 
 ```bash
 pnpm install
-pnpm test        # 130 tests
+pnpm test        # 164 tests
 pnpm typecheck
 ```
 
