@@ -6,6 +6,8 @@
  */
 import {
   CATALOGO_RURITANIA,
+  generarDias,
+  medirCalculo,
   diaEspecial,
   formatear,
   hm,
@@ -210,6 +212,53 @@ function calcular(): void {
     ...especial.trazas,
   ].join("\n")
 }
+
+// ── Banco de pruebas ───────────────────────────────────────────────────
+const $empleados = $<HTMLInputElement>("empleados")
+const $periodos = $<HTMLInputElement>("periodos")
+const $semilla = $<HTMLInputElement>("semilla")
+const $btnBanco = $<HTMLButtonElement>("btn-banco")
+const $banco = $<HTMLPreElement>("banco")
+
+function ejecutarBanco(): void {
+  const empleados = Number($empleados.value || 0)
+  const periodos = Number($periodos.value || 0)
+  const semilla = Number($semilla.value || 0)
+  const pais = perfilVigente(CATALOGO_RURITANIA, $fecha.value).perfil
+
+  const generacion = performance.now()
+  const dias = generarDias(empleados, periodos, semilla)
+  const msGeneracion = Math.round(performance.now() - generacion)
+
+  const resultado = medirCalculo(dias, pais, () => performance.now())
+
+  $banco.textContent = [
+    `carga        ${empleados.toLocaleString("es")} empleados × ${periodos} periodos = ${resultado.dias.toLocaleString("es")} días`,
+    `semilla      ${semilla} · generación ${msGeneracion} ms`,
+    ``,
+    `cálculo      ${resultado.milisegundos.toFixed(1)} ms`,
+    `rendimiento  ${resultado.diasPorSegundo.toLocaleString("es")} días por segundo`,
+    `devengado    ${formatear(resultado.importeTotal)} RUR`,
+    ``,
+    `Cada día aplica R-01, R-02 y R-03: clasificación de jornada, partición en`,
+    `franjas, recargos por tramo y sus trazas. Repite con la misma semilla y el`,
+    `devengado será idéntico: la carga es reproducible.`,
+  ].join("\n")
+}
+
+$btnBanco.addEventListener("click", () => {
+  $btnBanco.disabled = true
+  $banco.textContent = "Calculando…"
+
+  // Un tick para que el navegador pinte el estado antes de bloquear el hilo.
+  setTimeout(() => {
+    try {
+      ejecutarBanco()
+    } finally {
+      $btnBanco.disabled = false
+    }
+  }, 16)
+})
 
 function aplicarEscenario(nombre: string): void {
   const escenario = escenarios.find((candidato) => candidato.nombre === nombre)

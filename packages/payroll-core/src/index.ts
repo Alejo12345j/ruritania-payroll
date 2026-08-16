@@ -113,6 +113,14 @@ export {
   type TipoPeriodo,
 } from "./rules/r16-calendario"
 
+export {
+  generarDias,
+  medirCalculo,
+  pseudoaleatorio,
+  type DiaGenerado,
+  type ResultadoBanco,
+} from "./testing/banco"
+
 export { CATALOGO_RURITANIA } from "./catalog/catalogo"
 
 export {

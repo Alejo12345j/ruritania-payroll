@@ -98,15 +98,21 @@ Sin él, casi todas son una multiplicación.
 - [x] `apps/demo` consume `payroll-core` directamente, sin copiar el motor
 - [x] Prueba de humo sobre el HTML que produce el build real
 
+**Fase 6 completa**: invariantes y banco de pruebas. **El proyecto está
+terminado.**
+
+- [x] 12 propiedades con `fast-check`, verificadas rompiendo el motor a propósito
+- [x] Banco de pruebas reproducible, ejecutable desde la demo
+
 Las decisiones de diseño tomadas hasta ahora, con la alternativa descartada en
-cada caso, están en [`docs/decisiones.md`](docs/decisiones.md). Treinta y dos
-hasta ahora; tres salieron de un test en rojo.
+cada caso, están en [`docs/decisiones.md`](docs/decisiones.md). Treinta y cuatro
+en total; tres salieron de un test en rojo.
 
 ## Cómo ejecutarlo
 
 ```bash
 pnpm install
-pnpm test        # 164 tests del motor + 7 de la demo
+pnpm test        # 183 tests del motor + 8 de la demo
 pnpm typecheck
 pnpm dev         # demo en http://localhost:4321
 ```
@@ -165,6 +171,29 @@ cambio-de-grupo-a-mitad-de-jornada.json
 La suite los recorre y los ejecuta contra el motor, así que los mismos números
 salen en los tests, en este README y en la demo. Si alguien cambia una regla, el
 escenario que la ilustra falla en lugar de dejar la documentación mintiendo.
+
+## Invariantes
+
+Además de los tests de ejemplo, `invariantes.test.ts` declara propiedades que
+deben cumplirse siempre y deja que [fast-check](https://fast-check.dev) busque el
+contraejemplo:
+
+- Los tramos cubren el turno entero, sin huecos ni solapamientos.
+- Ordinarias más excedente son siempre los minutos trabajados.
+- **Alargar un turno nunca reduce lo que se cobra por él.**
+- El reparto de un grupo suma exactamente su total, con cualquier estrategia.
+- Lo aplicado en deducciones nunca supera el tope, y nada se pierde: aplicado
+  más diferido es lo solicitado.
+- Más ingreso nunca produce menos impuesto.
+- El sello del cierre no depende del orden de las líneas.
+
+La de la monotonía es la que más enseña: no es evidente, porque alargar un turno
+puede cambiar la jornada de diurna a nocturna y bajar el tope. Se sostiene solo
+porque todo recargo de hora extra es mayor que la hora ordinaria.
+
+Que estas propiedades detectan de verdad se comprobó rompiendo el motor a
+propósito: al quitar el reparto del sobrante en R-08, fast-check falló y redujo
+el contraejemplo al caso mínimo, **un centavo entre dos integrantes**.
 
 ## Demo
 

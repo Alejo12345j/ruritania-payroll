@@ -73,6 +73,24 @@ describe("página de la demo", () => {
     )
   })
 
+  test("el banco de pruebas calcula la carga y reporta rendimiento", async () => {
+    const fecha = document.getElementById("fecha") as HTMLInputElement
+    fecha.value = "2026-03-10"
+    fecha.dispatchEvent(new Event("input", { bubbles: true }))
+
+    // Una carga pequeña: lo que se comprueba es que ejecuta y reporta.
+    ;(document.getElementById("empleados") as HTMLInputElement).value = "50"
+    ;(document.getElementById("periodos") as HTMLInputElement).value = "2"
+
+    document.getElementById("btn-banco")!.dispatchEvent(new Event("click"))
+    await new Promise((listo) => setTimeout(listo, 60))
+
+    const banco = document.getElementById("banco")!.textContent ?? ""
+    expect(banco).toContain("100 días")
+    expect(banco).toContain("días por segundo")
+    expect(banco).not.toContain("Calculando")
+  })
+
   test("una fecha sin perfil vigente muestra el error en pantalla", () => {
     const fecha = document.getElementById("fecha") as HTMLInputElement
     fecha.value = "2025-01-01"

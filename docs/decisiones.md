@@ -416,6 +416,36 @@ reparta entre dos periodos.
 Test: `r14-r16-cierre-y-calendario.test.ts` → "los años seculares no bisiestos se
 resuelven bien".
 
+## 33. Las invariantes se declaran, no se enumeran casos
+
+Los tests de ejemplo comprueban casos concretos; los de `invariantes.test.ts`
+declaran propiedades que deben cumplirse **siempre** y `fast-check` genera
+cientos de escenarios buscando el contraejemplo.
+
+La más interesante es la monotonía: **alargar un turno nunca reduce lo que se
+cobra por él**. No es evidente, porque alargar puede cambiar la jornada de
+diurna a nocturna y bajar el tope, moviendo minutos de ordinarios a excedente.
+Se sostiene solo porque todo recargo de hora extra es mayor que la hora
+ordinaria — y si algún día alguien configura un recargo menor que 1, el test lo
+dirá.
+
+Comprobado que detectan de verdad: al quitar temporalmente el reparto del
+sobrante en R-08, la propiedad falló y redujo el contraejemplo al caso mínimo,
+un centavo entre dos integrantes.
+
+## 34. El banco de pruebas usa semilla fija y reloj inyectado
+
+La carga se genera con un pseudoaleatorio propio (mulberry32) sembrado, no con
+`Math.random()`: si la carga no fuera reproducible, los tiempos no se podrían
+comparar entre ejecuciones y las cifras no valdrían nada.
+
+`medirCalculo` recibe la función de reloj como parámetro. Así el motor no
+depende de ninguna API del entorno —la demo pasa `performance.now`, un test pasa
+un reloj falso— y la medición se puede verificar sin medir tiempo real.
+
+Test: `banco.test.ts` → "mide con el reloj que se le pasa, sin depender del
+entorno".
+
 ## Pendientes de decidir (fases siguientes)
 
 - Descanso y feriado que coinciden: prevalece el mayor, no se acumulan. Falta su

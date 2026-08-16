@@ -121,6 +121,39 @@ const descripcion =
         <pre class="trazas" id="trazas"></pre>
       </section>
 
+      <section>
+        <h2>Banco de pruebas</h2>
+        <div class="panel">
+          <p style="margin:0;color:var(--dim);max-width:74ch">
+            Genera una carga reproducible y la calcula en tu navegador. La
+            semilla es fija y el pseudoaleatorio es propio, no
+            <code>Math.random()</code>: si la carga no fuera reproducible, los
+            tiempos no se podrían comparar entre ejecuciones.
+          </p>
+
+          <div class="controles">
+            <div class="campo">
+              <label for="empleados">Empleados</label>
+              <input id="empleados" type="number" value="3000" min="1" max="20000" step="500" />
+            </div>
+            <div class="campo">
+              <label for="periodos">Periodos</label>
+              <input id="periodos" type="number" value="12" min="1" max="52" />
+            </div>
+            <div class="campo">
+              <label for="semilla">Semilla</label>
+              <input id="semilla" type="number" value="20260816" />
+            </div>
+            <div class="campo">
+              <label>&nbsp;</label>
+              <button type="button" id="btn-banco" class="boton">Calcular</button>
+            </div>
+          </div>
+
+          <pre class="trazas" id="banco">Sin ejecutar.</pre>
+        </div>
+      </section>
+
       <footer>
         <span>Marco Santamaría</span>
         <a href="https://github.com/Alejo12345j" rel="noopener">GitHub</a>
