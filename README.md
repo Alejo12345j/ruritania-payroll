@@ -30,19 +30,58 @@ enseñar.
 | Recargo nocturno | +15% |
 | Día de descanso o feriado trabajado | +100% |
 
+## Catálogo de reglas
+
+Las reglas se aplican en orden de dependencia: **tiempo → variable → devengos →
+deducciones → neto**. Cada una recibe un contexto y devuelve líneas con su traza,
+para que cualquier monto pueda rastrearse hasta la regla que lo produjo.
+
+La columna de caso borde no es decorativa: es el test que da sentido a la regla.
+Sin él, casi todas son una multiplicación.
+
+### Tiempo
+
+| | Regla | Qué calcula | Caso borde que fija su test |
+|---|---|---|---|
+| ✅ | **R-01** Jornada ordinaria | Reparte los minutos trabajados entre ordinarios y excedente, según el tipo de jornada y los topes diario y semanal | Un empleado que cambia de turno a mitad de semana clasifica cada día por su jornada, pero mide la semana contra un solo tope |
+| ✅ | **R-02** Horas extra | Valora el excedente de R-01. El recargo lo fija la franja de cada minuto, no el tipo de jornada | Una hora extra que empieza diurna y termina nocturna se parte en dos recargos |
+| ⬜ | **R-03** Recargo nocturno | Recargo sobre las horas **ordinarias** que caen en franja nocturna | Un turno que cruza medianoche y reparte sus ordinarias entre dos franjas |
+| ⬜ | **R-04** Día de descanso | Pago del séptimo día y recargo por trabajarlo | Un descanso trabajado que además es feriado |
+| ⬜ | **R-05** Feriados | Recargo por feriado | Un feriado que cae en día de descanso ya remunerado |
+| ⬜ | **R-06** Días laborados | Proporcionalidad por ingreso, salida, ausencia o incapacidad | Un empleado que ingresa el día 8 de una quincena |
+
+### Pago variable
+
+| | Regla | Qué calcula | Caso borde que fija su test |
+|---|---|---|---|
+| ⬜ | **R-07** Producción individual | Pago por unidades producidas y tarifa de la operación | Producción registrada en un día de ausencia justificada |
+| ⬜ | **R-08** Grupos de tallas | Pago por producción del grupo, repartido entre sus integrantes | Un empleado que cambia de grupo a mitad de periodo |
+| ⬜ | **R-09** Promedio salarial | Promedio de percepciones variables para valorar extras y feriados | Un empleado con menos historial que la ventana del promedio |
+| ⬜ | **R-10** Mínimo garantizado | Complemento cuando lo devengado por producción cae bajo el mínimo | Producción muy baja por una parada de línea |
+
+### Deducciones y cierre
+
+| | Regla | Qué calcula | Caso borde que fija su test |
+|---|---|---|---|
+| ⬜ | **R-11** Seguridad social | Deducción con techo de cotización | Un salario que supera el techo a mitad de año |
+| ⬜ | **R-12** Retención de renta | Retención progresiva por tramos, proyectada al año | Un empleado que ingresa en septiembre |
+| ⬜ | **R-13** Deducciones ordenadas | Préstamos, adelantos y embargos, con tope de descuento | Deducciones que juntas superarían el máximo descontable |
+| ⬜ | **R-14** Retroactivos | Ajuste por diferencias de periodos ya cerrados | Un aumento con efecto sobre dos quincenas anteriores |
+| ⬜ | **R-15** Cierre idempotente | Sella el periodo; recalcular no duplica ni altera lo cerrado | Un reproceso lanzado dos veces por un fallo de red |
+| ⬜ | **R-16** Calendario de pagos | Periodos y pagos recurrentes por país | Una semana partida entre dos quincenas |
+
 ## Estado
 
-**Fase 1 en curso**: objetos de valor y clasificación del tiempo.
+**Fase 1 en curso**: objetos de valor y reglas de tiempo.
 
 - [x] Dinero en centavos enteros, con factores como fracciones
 - [x] Partición de un turno en franjas horarias
 - [x] Clasificación de jornada (diurna, nocturna, mixta)
-- [x] R-01 Jornada ordinaria (topes diario y semanal)
-- [x] R-02 Horas extra (recargo por franja)
-- [ ] R-03 Recargo nocturno
-- [ ] R-04 Día de descanso
-- [ ] R-05 Feriados
-- [ ] R-06 Días laborados
+- [x] R-01 y R-02
+
+Las decisiones de diseño tomadas hasta ahora, con la alternativa descartada en
+cada caso, están en [`docs/decisiones.md`](docs/decisiones.md). Tres de ellas
+salieron de un test en rojo.
 
 ## Cómo ejecutarlo
 
@@ -73,9 +112,6 @@ El dinero se maneja en **centavos enteros** y los factores como **fracciones
 enteras** (`factor(125, 100)` es un recargo del 25%), porque `100 * 1.005` en
 coma flotante da `100.49999999999999` y perdería el medio centavo antes de
 redondear.
-
-Las decisiones de diseño, con la alternativa que se descartó en cada caso, están
-en [`docs/decisiones.md`](docs/decisiones.md).
 
 ## Estructura
 
