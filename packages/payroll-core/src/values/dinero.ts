@@ -53,6 +53,18 @@ export function multiplicarFactores(a: Factor, b: Factor): Factor {
 }
 
 /**
+ * Extrae de un factor solo lo que añade sobre el importe original: la parte
+ * adicional de 115/100 es 15/100.
+ *
+ * Sirve para los conceptos que se pagan como diferencial porque el importe base
+ * ya está incluido en el sueldo, como el recargo nocturno de las horas
+ * ordinarias (R-03).
+ */
+export function parteAdicional(f: Factor): Factor {
+  return factor(f.numerador - f.denominador, f.denominador)
+}
+
+/**
  * Aplica un factor (un recargo, un porcentaje de deducción) y redondea al
  * centavo, medio alejándose de cero.
  *

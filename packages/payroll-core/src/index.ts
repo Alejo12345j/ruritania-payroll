@@ -4,6 +4,7 @@ export {
   factor,
   formatear,
   multiplicarFactores,
+  parteAdicional,
   sumar,
   type Centavos,
   type Factor,
@@ -33,6 +34,11 @@ export {
   type HorasExtra,
   type TramoExtra,
 } from "./rules/r02-horas-extra"
+
+export {
+  recargoNocturno,
+  type RecargoNocturno,
+} from "./rules/r03-recargo-nocturno"
 
 export {
   RURITANIA,

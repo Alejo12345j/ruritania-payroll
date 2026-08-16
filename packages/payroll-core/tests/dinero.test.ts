@@ -5,6 +5,7 @@ import {
   factor,
   formatear,
   multiplicarFactores,
+  parteAdicional,
   sumar,
   type Centavos,
 } from "../src/values/dinero"
@@ -59,6 +60,16 @@ describe("dinero", () => {
     )
 
     expect(aplicarFactor(5000, dosHorasConRecargo)).toBe(12_500)
+  })
+
+  test("extrae la parte adicional de un factor", () => {
+    // Un recargo del 115% aporta un diferencial del 15% sobre lo ya pagado.
+    expect(parteAdicional(factor(115, 100))).toEqual(factor(15, 100))
+    expect(parteAdicional(factor(200, 100))).toEqual(factor(100, 100))
+  })
+
+  test("la parte adicional de un factor sin recargo es cero", () => {
+    expect(aplicarFactor(5000, parteAdicional(factor(100, 100)))).toBe(0)
   })
 
   test("componer factores evita el centavo que se cuela al redondear dos veces", () => {

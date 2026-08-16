@@ -121,6 +121,32 @@ un sesgo que se acumula a lo largo de la planilla.
 Test: `dinero.test.ts` → "componer factores evita el centavo que se cuela al
 redondear dos veces".
 
+## 11. El recargo nocturno se paga solo sobre las horas ordinarias
+
+Las horas que exceden el tope ya las cobra R-02 con su propio recargo nocturno
+del 50%. Aplicarles además el recargo del 15% de R-03 sería pagar dos veces la
+misma noche.
+
+La consecuencia práctica se ve en un turno de 22:00 a 06:00: las seis primeras
+horas llevan recargo nocturno de R-03, y las dos de exceso llevan el recargo de
+hora extra nocturna de R-02. Ninguna lleva los dos.
+
+Test: `r03-recargo-nocturno.test.ts` → "el excedente nocturno no entra: ya lo
+cobra R-02".
+
+## 12. El recargo nocturno paga el diferencial, no la hora completa
+
+R-03 aplica el 15%, no el 115%, porque la hora ordinaria ya está incluida en el
+sueldo. R-02, en cambio, aplica el factor completo: una hora extra no está
+pagada por ninguna otra vía.
+
+De ahí `parteAdicional()`, que extrae de un factor lo que añade sobre el importe
+original. Confundir ambos criterios es el error clásico que infla o recorta una
+nómina entera sin que nadie sepa por qué.
+
+Test: `r03-recargo-nocturno.test.ts` → "solo se paga el diferencial, no la hora
+completa".
+
 ## Pendientes de decidir (fases siguientes)
 
 - Descanso y feriado que coinciden: prevalece el mayor, no se acumulan. Falta su
