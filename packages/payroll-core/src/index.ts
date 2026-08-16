@@ -41,6 +41,17 @@ export {
 } from "./rules/r03-recargo-nocturno"
 
 export {
+  diaEspecial,
+  valorJornadaHabitual,
+  type ConceptoDiaEspecial,
+  type DiaEspecial,
+  type ResultadoDiaEspecial,
+} from "./rules/dias-especiales"
+
+export { pagoSeptimoDia, recargoDescanso } from "./rules/r04-dia-descanso"
+export { pagoFeriado, recargoFeriado } from "./rules/r05-feriados"
+
+export {
   RURITANIA,
   type Deduccion,
   type LimiteJornada,

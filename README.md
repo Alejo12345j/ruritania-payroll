@@ -46,8 +46,8 @@ Sin él, casi todas son una multiplicación.
 | ✅ | **R-01** Jornada ordinaria | Reparte los minutos trabajados entre ordinarios y excedente, según el tipo de jornada y los topes diario y semanal | Un empleado que cambia de turno a mitad de semana clasifica cada día por su jornada, pero mide la semana contra un solo tope |
 | ✅ | **R-02** Horas extra | Valora el excedente de R-01. El recargo lo fija la franja de cada minuto, no el tipo de jornada | Una hora extra que empieza diurna y termina nocturna se parte en dos recargos |
 | ✅ | **R-03** Recargo nocturno | Diferencial sobre las horas **ordinarias** que caen en franja nocturna; el excedente lo cobra R-02 | Un turno cuyos minutos nocturnos caen todos en el excedente: no genera recargo |
-| ⬜ | **R-04** Día de descanso | Pago del séptimo día y recargo por trabajarlo | Un descanso trabajado que además es feriado |
-| ⬜ | **R-05** Feriados | Recargo por feriado | Un feriado que cae en día de descanso ya remunerado |
+| ✅ | **R-04** Día de descanso | Séptimo día, condicionado a completar la semana, y recargo por trabajarlo | Trabajar el descanso no acumula el pago del día: el recargo ya lo incluye |
+| ✅ | **R-05** Feriados | Pago del feriado, sin condición de asistencia, y recargo por trabajarlo | Un feriado que cae en día de descanso: prevalece el recargo mayor, nunca se acumulan |
 | ⬜ | **R-06** Días laborados | Proporcionalidad por ingreso, salida, ausencia o incapacidad | Un empleado que ingresa el día 8 de una quincena |
 
 ### Pago variable
@@ -77,17 +77,18 @@ Sin él, casi todas son una multiplicación.
 - [x] Dinero en centavos enteros, con factores como fracciones
 - [x] Partición de un turno en franjas horarias
 - [x] Clasificación de jornada (diurna, nocturna, mixta)
-- [x] R-01, R-02 y R-03
+- [x] R-01 a R-05
+- [ ] R-06 Días laborados, y la fase 1 queda cerrada
 
 Las decisiones de diseño tomadas hasta ahora, con la alternativa descartada en
-cada caso, están en [`docs/decisiones.md`](docs/decisiones.md). Doce hasta ahora;
-tres salieron de un test en rojo.
+cada caso, están en [`docs/decisiones.md`](docs/decisiones.md). Quince hasta
+ahora; tres salieron de un test en rojo.
 
 ## Cómo ejecutarlo
 
 ```bash
 pnpm install
-pnpm test        # 55 tests
+pnpm test        # 65 tests
 pnpm typecheck
 ```
 

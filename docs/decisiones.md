@@ -147,6 +147,44 @@ nómina entera sin que nadie sepa por qué.
 Test: `r03-recargo-nocturno.test.ts` → "solo se paga el diferencial, no la hora
 completa".
 
+## 13. Descanso y feriado concurrentes: prevalece el mayor, nunca se acumulan
+
+Era la decisión pendiente desde el diseño, y la más discutible del catálogo.
+
+Cuando un feriado cae en el día de descanso del empleado y lo trabaja, se aplica
+**un solo recargo**: el más alto de los dos. Acumularlos pagaría el cuádruple de
+un día corriente por una coincidencia de calendario. Si no lo trabaja, se abona
+**un solo día**, no dos.
+
+En Ruritania ambos recargos son del 100%, así que el importe coincide; lo que el
+test fija es que **no se sumen**: 800,00 y no 1600,00. La comparación de
+factores se hace con enteros cruzados (`a.num × b.den > b.num × a.den`) para no
+volver a coma flotante.
+
+Test: `r04-r05-dias-especiales.test.ts` → "un feriado que cae en día de descanso
+y se trabaja lleva un solo recargo".
+
+## 14. El séptimo día depende de la asistencia; el feriado no
+
+El descanso no trabajado se paga solo si el empleado completó su semana: es una
+remuneración por asistencia. El feriado no trabajado se paga siempre, porque es
+un día de calendario y no una recompensa.
+
+Esta asimetría es deliberada y explica por qué R-04 recibe `semanaCompleta` y
+R-05 no.
+
+Test: `r04-r05-dias-especiales.test.ts` → "un feriado no trabajado se paga sin
+condición de semana completa".
+
+## 15. Trabajar un día especial no acumula el pago del día
+
+Si el empleado trabaja su descanso o un feriado, se pagan las horas con recargo
+y **no** se abona además el día. El recargo ya lo incluye; sumarlo sería pagar
+tres veces la misma jornada.
+
+Test: `r04-r05-dias-especiales.test.ts` → "al trabajar el descanso no se cobra
+además el séptimo día".
+
 ## Pendientes de decidir (fases siguientes)
 
 - Descanso y feriado que coinciden: prevalece el mayor, no se acumulan. Falta su
