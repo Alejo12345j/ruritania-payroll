@@ -54,6 +54,12 @@ export interface Deduccion {
 
 const HORA = 60
 
+/**
+ * Perfil vigente desde el 1 de enero de 2026.
+ *
+ * No se edita cuando cambia un parámetro: se añade una versión nueva al
+ * catálogo, en `catalogo.ts`. Ver `vigencia.ts` para el porqué.
+ */
 export const RURITANIA: PerfilPais = {
   codigo: "RUR",
   moneda: "RUR",

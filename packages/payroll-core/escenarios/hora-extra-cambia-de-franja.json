@@ -1,0 +1,15 @@
+{
+  "nombre": "hora-extra-cambia-de-franja",
+  "descripcion": "Jornada mixta de 10:00 a 21:00. Las dos primeras horas extra se pagan al 25% porque aún es de día; las dos siguientes al 50%, ya en franja nocturna.",
+  "fecha": "2026-03-10",
+  "valorHoraOrdinaria": 5000,
+  "turno": { "entrada": "10:00", "salida": "21:00" },
+  "esperado": {
+    "versionPerfil": "2026.1",
+    "jornada": "mixta",
+    "ordinarios": 420,
+    "excedente": 240,
+    "importeExtras": 27500,
+    "recargoNocturno": 0
+  }
+}

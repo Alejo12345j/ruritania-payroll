@@ -1,0 +1,18 @@
+{
+  "nombre": "incapacidad-no-es-ausencia",
+  "descripcion": "Tres días de incapacidad y dos ausencias injustificadas restan lo mismo del salario, pero se cuentan por separado: una es un derecho cubierto por la seguridad social y la otra es una falta.",
+  "fecha": "2026-03-16",
+  "salarioDelPeriodo": 1500000,
+  "quincena": [
+    "trabajado", "trabajado", "incapacidad", "incapacidad", "incapacidad",
+    "ausencia-injustificada", "descanso", "ausencia-injustificada", "trabajado",
+    "trabajado", "trabajado", "trabajado", "trabajado", "descanso", "trabajado"
+  ],
+  "esperado": {
+    "versionPerfil": "2026.1",
+    "diasPagados": 10,
+    "diasAusencia": 2,
+    "diasIncapacidad": 3,
+    "importeSalario": 1000000
+  }
+}

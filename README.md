@@ -79,18 +79,23 @@ Sin él, casi todas son una multiplicación.
 - [x] Clasificación de jornada (diurna, nocturna, mixta)
 - [x] R-01 a R-06
 
-**Siguiente**: fase 2, catálogo de reglas con vigencia temporal y los primeros
-escenarios en JSON.
+**Fase 2 completa**: vigencia temporal del catálogo y escenarios en JSON.
+
+- [x] Versiones del perfil con rango de vigencia, validadas al construirse
+- [x] Ocho escenarios en `escenarios/`, ejecutados por la suite
+
+**Siguiente**: fase 3, pago variable (R-07 a R-10), con las tres estrategias de
+reparto del grupo de tallas.
 
 Las decisiones de diseño tomadas hasta ahora, con la alternativa descartada en
-cada caso, están en [`docs/decisiones.md`](docs/decisiones.md). Dieciocho hasta
+cada caso, están en [`docs/decisiones.md`](docs/decisiones.md). Veintidós hasta
 ahora; tres salieron de un test en rojo.
 
 ## Cómo ejecutarlo
 
 ```bash
 pnpm install
-pnpm test        # 77 tests
+pnpm test        # 100 tests
 pnpm typecheck
 ```
 
@@ -116,12 +121,44 @@ enteras** (`factor(125, 100)` es un recargo del 25%), porque `100 * 1.005` en
 coma flotante da `100.49999999999999` y perdería el medio centavo antes de
 redondear.
 
+## Vigencia temporal
+
+Los parámetros no se editan cuando cambia la norma: se añade una versión nueva
+con su fecha de entrada en vigor, y la anterior queda congelada.
+
+```ts
+import { CATALOGO_RURITANIA, perfilVigente } from "payroll-core"
+
+perfilVigente(CATALOGO_RURITANIA, "2026-03-10").version // "2026.1" → extra diurna +25%
+perfilVigente(CATALOGO_RURITANIA, "2026-08-16").version // "2026.2" → extra diurna +30%
+```
+
+Recalcular marzo después de que julio cambiara el recargo devuelve lo que dio en
+marzo. Sin esto, cualquier cambio normativo reescribe el pasado.
+
+## Escenarios
+
+Cada caso borde vive en [`escenarios/`](packages/payroll-core/escenarios) como
+un JSON con nombre legible y una descripción de qué ilustra:
+
+```
+turno-cruza-medianoche.json          feriado-en-dia-de-descanso.json
+hora-extra-cambia-de-franja.json     ingreso-a-mitad-de-quincena.json
+nocturnas-solo-en-el-excedente.json  incapacidad-no-es-ausencia.json
+extra-diurna-antes-de-julio.json     extra-diurna-desde-julio.json
+```
+
+La suite los recorre y los ejecuta contra el motor, así que los mismos números
+salen en los tests, en este README y en la demo. Si alguien cambia una regla, el
+escenario que la ilustra falla en lugar de dejar la documentación mintiendo.
+
 ## Estructura
 
 ```
 packages/payroll-core/
   src/values/      Dinero y tiempo: los objetos de valor del dominio
-  src/catalog/     Perfiles de país: parámetros, nunca lógica
+  src/catalog/     Perfiles de país y su vigencia: parámetros, nunca lógica
+  escenarios/      Casos borde en JSON, ejecutados por la suite
   src/rules/       Una función por regla (R-01 … R-16)
   tests/           Un archivo por familia, con los casos borde nombrados
 ```

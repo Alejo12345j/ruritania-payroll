@@ -1,0 +1,15 @@
+{
+  "nombre": "extra-diurna-antes-de-julio",
+  "descripcion": "Dos horas extra diurnas calculadas con el perfil vigente en marzo: recargo del 25%.",
+  "fecha": "2026-03-10",
+  "valorHoraOrdinaria": 5000,
+  "turno": { "entrada": "08:00", "salida": "18:00" },
+  "esperado": {
+    "versionPerfil": "2026.1",
+    "jornada": "diurna",
+    "ordinarios": 480,
+    "excedente": 120,
+    "importeExtras": 12500,
+    "recargoNocturno": 0
+  }
+}

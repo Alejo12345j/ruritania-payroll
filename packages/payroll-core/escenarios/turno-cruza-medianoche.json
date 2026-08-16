@@ -1,0 +1,15 @@
+{
+  "nombre": "turno-cruza-medianoche",
+  "descripcion": "Un turno de 22:00 a 06:00 reparte sus ordinarias en la noche y su excedente a caballo del amanecer: la primera hora extra es nocturna y la segunda ya es diurna.",
+  "fecha": "2026-03-10",
+  "valorHoraOrdinaria": 5000,
+  "turno": { "entrada": "22:00", "salida": "06:00" },
+  "esperado": {
+    "versionPerfil": "2026.1",
+    "jornada": "nocturna",
+    "ordinarios": 360,
+    "excedente": 120,
+    "importeExtras": 13750,
+    "recargoNocturno": 4500
+  }
+}

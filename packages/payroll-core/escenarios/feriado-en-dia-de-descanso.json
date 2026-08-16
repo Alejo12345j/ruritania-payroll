@@ -1,0 +1,17 @@
+{
+  "nombre": "feriado-en-dia-de-descanso",
+  "descripcion": "Un feriado que cae en el día de descanso y se trabaja: prevalece el recargo mayor y no se acumulan. Acumularlos pagaría 1600,00 en lugar de 800,00 por una coincidencia de calendario.",
+  "fecha": "2026-03-10",
+  "valorHoraOrdinaria": 5000,
+  "turno": { "entrada": "08:00", "salida": "16:00" },
+  "dia": { "esDescanso": true, "esFeriado": true, "semanaCompleta": true, "trabajado": true },
+  "esperado": {
+    "versionPerfil": "2026.1",
+    "jornada": "diurna",
+    "ordinarios": 480,
+    "excedente": 0,
+    "importeExtras": 0,
+    "recargoNocturno": 0,
+    "diaEspecial": 80000
+  }
+}

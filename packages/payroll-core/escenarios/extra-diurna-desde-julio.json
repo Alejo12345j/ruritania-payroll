@@ -1,0 +1,15 @@
+{
+  "nombre": "extra-diurna-desde-julio",
+  "descripcion": "El mismo turno que el escenario anterior, calculado en agosto: el recargo subió al 30% el 1 de julio. Mismo trabajo, distinto importe, y el de marzo no cambia por ello.",
+  "fecha": "2026-08-16",
+  "valorHoraOrdinaria": 5000,
+  "turno": { "entrada": "08:00", "salida": "18:00" },
+  "esperado": {
+    "versionPerfil": "2026.2",
+    "jornada": "diurna",
+    "ordinarios": 480,
+    "excedente": 120,
+    "importeExtras": 13000,
+    "recargoNocturno": 0
+  }
+}

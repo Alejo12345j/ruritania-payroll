@@ -1,0 +1,19 @@
+{
+  "nombre": "ingreso-a-mitad-de-quincena",
+  "descripcion": "Un empleado que ingresa el día 8 cobra 8 de 15 días. La proporción se calcula sobre los días reales del periodo, no sobre un mes comercial de 30.",
+  "fecha": "2026-03-16",
+  "salarioDelPeriodo": 1500000,
+  "quincena": [
+    "fuera-de-relacion", "fuera-de-relacion", "fuera-de-relacion", "fuera-de-relacion",
+    "fuera-de-relacion", "fuera-de-relacion", "fuera-de-relacion",
+    "trabajado", "trabajado", "trabajado", "trabajado", "trabajado", "trabajado",
+    "descanso", "trabajado"
+  ],
+  "esperado": {
+    "versionPerfil": "2026.1",
+    "diasPagados": 8,
+    "diasAusencia": 0,
+    "diasIncapacidad": 0,
+    "importeSalario": 800000
+  }
+}

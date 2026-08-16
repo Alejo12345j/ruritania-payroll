@@ -226,6 +226,61 @@ del tipo de contrato, y el motor la resolverá al orquestar el cálculo completo
 Test: `r06-dias-laborados.test.ts` → "los días de descanso del periodo se pagan:
 van dentro del salario fijo".
 
+## 19. Las versiones del catálogo no se editan: se añaden
+
+Cuando cambia un recargo no se modifica el perfil vigente. Se añade una versión
+nueva con su fecha de entrada en vigor, y la anterior queda congelada con su
+rango de vigencia.
+
+Es lo que permite recalcular una planilla de hace seis meses y obtener lo que
+dio entonces. Sin esto, cualquier cambio normativo reescribe el pasado y las
+diferencias aparecen en la siguiente auditoría, sin que nadie pueda explicar de
+dónde salen.
+
+En el catálogo hay dos versiones: el recargo de hora extra diurna sube del 25%
+al 30% el 1 de julio de 2026. Los escenarios `extra-diurna-antes-de-julio` y
+`extra-diurna-desde-julio` calculan el mismo turno con importes distintos.
+
+Test: `vigencia.test.ts` → "añadir una versión nueva no altera lo que dio un
+periodo anterior".
+
+## 20. Sin versión vigente se lanza, no se recurre a un valor por defecto
+
+Si se pide el perfil de una fecha que ningún rango cubre, el motor falla. La
+alternativa —caer en la versión más reciente— haría que un periodo mal
+configurado se calculara igualmente, con parámetros que nadie eligió y sin que
+nada lo advierta.
+
+Por el mismo motivo, `crearCatalogo` valida los solapamientos al construirse:
+las incoherencias se detectan ahí, y no meses después mientras alguien intenta
+entender por qué una planilla salió rara.
+
+Test: `vigencia.test.ts` → "una fecha en un hueco del catálogo también es un
+error".
+
+## 21. Las fechas son cadenas ISO, no objetos Date
+
+`YYYY-MM-DD` ordena lexicográficamente, así que comparar vigencias es comparar
+cadenas. Coherente con la decisión 5: `Date` arrastra husos horarios y horario
+de verano a un problema que solo necesita comparar días de calendario.
+
+`vigenteHasta` es **inclusive**: el último día de vigencia todavía pertenece a
+su versión. Es lo que espera quien lee "vigente hasta el 30 de junio".
+
+Test: `vigencia.test.ts` → "el último día de vigencia todavía pertenece a su
+versión".
+
+## 22. Los escenarios son archivos JSON versionados
+
+Cada caso borde vive en `escenarios/` con nombre legible y una descripción de
+qué ilustra. Un test los recorre todos y los ejecuta contra el motor.
+
+Así, los mismos números aparecen en los tests, en el README y en la demo, y si
+alguien cambia una regla, el escenario que la ilustra falla en vez de dejar la
+documentación mintiendo.
+
+Test: `escenarios.test.ts` → recorre el directorio completo.
+
 ## Pendientes de decidir (fases siguientes)
 
 - Descanso y feriado que coinciden: prevalece el mayor, no se acumulan. Falta su

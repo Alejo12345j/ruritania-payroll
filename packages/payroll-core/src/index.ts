@@ -57,6 +57,16 @@ export {
   type EstadoDia,
 } from "./rules/r06-dias-laborados"
 
+export { CATALOGO_RURITANIA } from "./catalog/catalogo"
+
+export {
+  crearCatalogo,
+  perfilVigente,
+  type CatalogoPais,
+  type FechaISO,
+  type VersionPerfil,
+} from "./catalog/vigencia"
+
 export {
   RURITANIA,
   type Deduccion,
