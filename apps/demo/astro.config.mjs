@@ -8,7 +8,7 @@ const payrollCore = fileURLToPath(
 )
 
 export default defineConfig({
-  site: "https://ruritania-payroll.netlify.app",
+  site: "https://rutina-nomina.netlify.app",
   vite: {
     resolve: { alias: { "payroll-core": payrollCore } },
   },
