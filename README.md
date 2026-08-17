@@ -70,44 +70,6 @@ Sin él, casi todas son una multiplicación.
 | ✅ | **R-15** Cierre idempotente | Sella el contenido; recerrar igual no duplica y recerrar distinto se rechaza | Un reproceso lanzado dos veces por un fallo de red |
 | ✅ | **R-16** Calendario de pagos | Periodos del mes y reparto de semanas, con la regla completa de bisiesto | Una semana partida entre dos quincenas se marca en ambas |
 
-## Estado
-
-**Fase 1 completa**: objetos de valor y las seis reglas de tiempo.
-
-- [x] Dinero en centavos enteros, con factores como fracciones
-- [x] Partición de un turno en franjas horarias
-- [x] Clasificación de jornada (diurna, nocturna, mixta)
-- [x] R-01 a R-06
-
-**Fase 2 completa**: vigencia temporal del catálogo y escenarios en JSON.
-
-- [x] Versiones del perfil con rango de vigencia, validadas al construirse
-- [x] Ocho escenarios en `escenarios/`, ejecutados por la suite
-
-**Fase 3 completa**: pago variable.
-
-- [x] R-07 a R-10, con las tres estrategias de reparto del grupo de tallas
-- [x] Diez escenarios en `escenarios/`
-
-**Fase 4 completa**: deducciones, retroactivos, cierre y calendario.
-
-- [x] R-11 a R-16: **las 16 reglas del catálogo están implementadas**
-
-**Fase 5 completa**: demo en Astro.
-
-- [x] `apps/demo` consume `payroll-core` directamente, sin copiar el motor
-- [x] Prueba de humo sobre el HTML que produce el build real
-
-**Fase 6 completa**: invariantes y banco de pruebas. **El proyecto está
-terminado.**
-
-- [x] 12 propiedades con `fast-check`, verificadas rompiendo el motor a propósito
-- [x] Banco de pruebas reproducible, ejecutable desde la demo
-
-Las decisiones de diseño tomadas hasta ahora, con la alternativa descartada en
-cada caso, están en [`docs/decisiones.md`](docs/decisiones.md). Treinta y cuatro
-en total; tres salieron de un test en rojo.
-
 ## Cómo ejecutarlo
 
 ```bash
